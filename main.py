@@ -22,6 +22,8 @@ def main() -> None:
     # The gate requires UTF-8 text of 1 to 280 characters, not only
     # whitespace. Enforce it here so a bad line can never be written.
     assert LINE.strip(), "entry line must not be blank"
+    assert LINE == LINE.strip(), "entry line must not start/end with space"
+    assert "\r" not in LINE, "entry must not contain carriage returns"
     assert len(LINE) <= 280, f"entry line is {len(LINE)} chars, over 280"
     assert "\n" not in LINE, "entry must be exactly one line"
 
